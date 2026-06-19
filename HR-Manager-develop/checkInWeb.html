@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HR Manager — Kiosk Check-In</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+        h1 { font-size: 20px; margin-bottom: 16px; }
+        form { display: flex; gap: 8px; margin-bottom: 24px; }
+        input[type=email] { flex: 1; padding: 8px 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 6px; }
+        button { padding: 8px 18px; font-size: 16px; border: 0; background: #2c7be5; color: #fff; border-radius: 6px; cursor: pointer; }
+        button:disabled { background: #9bb6db; cursor: not-allowed; }
+        .card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px; background: #fafafa; }
+        .card.hidden { display: none; }
+        .row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
+        .label { color: #666; }
+        .value { font-weight: 600; }
+        .progress { height: 10px; background: #e8e8e8; border-radius: 5px; overflow: hidden; margin: 12px 0; }
+        .progress-bar { height: 100%; background: #2ec27e; transition: width 0.3s; }
+        .message { margin-top: 12px; padding: 10px; background: #fff; border-radius: 6px; font-size: 14px; }
+        .error { color: #c0392b; background: #fdecea; }
+    </style>
+</head>
+<body>
+    <h1>HR Manager — Kiosk Check-In</h1>
+    <form id="checkInForm">
+        <input type="email" name="email" id="email" placeholder="Email" required>
+        <button type="submit" id="submitBtn">Tap</button>
+    </form>
+    <div id="card" class="card hidden">
+        <div id="cardBody"></div>
+    </div>
+    <script>
+        const API = "http://localhost:3000/public/attendance/check-in";
+        const form = document.getElementById("checkInForm");
+        const btn = document.getElementById("submitBtn");
+        const card = document.getElementById("card");
+        const cardBody = document.getElementById("cardBody");
+
+        const formatTime = (hms) => (hms ? hms.slice(0, 5) : "—");
+        const fmtHM = (h) => {
+            if (h === null || h === undefined) return "0h 0m";
+            const total = Math.max(0, Math.round(h * 60));
+            return `${Math.floor(total / 60)}h ${total % 60}m`;
+        };
+
+        function renderError(msg) {
+            card.classList.remove("hidden");
+            cardBody.innerHTML = `<div class="message error">${msg}</div>`;
+        }
+
+        function renderSuccess(json) {
+            const d = json.data || {};
+            const pct = d.required_hours
+                ? Math.min(100, Math.round((100 * (d.work_hours || 0)) / d.required_hours))
+                : 0;
+            card.classList.remove("hidden");
+            cardBody.innerHTML = `
+                <div class="row"><span class="label">Action</span><span class="value">${json.action}</span></div>
+                <div class="row"><span class="label">Date</span><span class="value">${d.date || "—"}</span></div>
+                <div class="row"><span class="label">Check-in</span><span class="value">${formatTime(d.check_in)}</span></div>
+                <div class="row"><span class="label">Check-out</span><span class="value">${formatTime(d.check_out)}</span></div>
+                <div class="row"><span class="label">Worked</span><span class="value">${fmtHM(d.work_hours)} / ${fmtHM(d.required_hours)}</span></div>
+                <div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div>
+                <div class="message">${json.message || ""}</div>
+            `;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const email = document.getElementById("email").value.trim();
+            if (!email) return;
+            btn.disabled = true;
+            btn.textContent = "Working…";
+            try {
+                const res = await fetch(API, {
+                    method: "POST",
+                    headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                    body: new URLSearchParams({email}).toString(),
+                });
+                const json = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                    renderError(json.message || `Error ${res.status}`);
+                } else {
+                    renderSuccess(json);
+                }
+            } catch (err) {
+                renderError(err.message || "Network error");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Tap";
+            }
+        });
+    </script>
+</body>
+</html>

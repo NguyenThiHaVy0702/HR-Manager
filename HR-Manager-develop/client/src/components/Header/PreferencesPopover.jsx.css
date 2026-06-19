@@ -1,0 +1,238 @@
+.pref-popover-shell {
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.pref-header {
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: rgba(15, 92, 77, 0.03);
+}
+
+.theme-dark .pref-header {
+  background: rgba(79, 209, 181, 0.05);
+}
+
+.pref-eyebrow {
+  font-weight: 800;
+  color: #114e3f;
+  letter-spacing: -0.02em;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.theme-dark .pref-eyebrow {
+  color: #4fd1b5;
+}
+
+.pref-desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.theme-dark .pref-desc {
+  color: #94a3b8;
+}
+
+.pref-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.pref-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.pref-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.theme-dark .pref-title {
+  color: #f8fafc;
+}
+
+.pref-item-desc {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.theme-dark .pref-item-desc {
+  color: #94a3b8;
+}
+
+.pref-toggle {
+  width: 44px;
+  height: 24px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.pref-toggle span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pref-toggle.is-active {
+  background: var(--app-primary);
+}
+
+.pref-toggle.is-active span {
+  transform: translateX(20px);
+}
+
+.pref-lang-btn {
+  flex: 1;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.theme-dark .pref-lang-btn {
+  background: #1f2937;
+  border-color: #374151;
+  color: #cbd5e1;
+}
+
+.pref-lang-btn:hover {
+  border-color: var(--app-primary);
+  background: rgba(57, 198, 170, 0.04);
+}
+
+.pref-lang-btn.is-active {
+  border-color: var(--app-primary);
+  background: rgba(57, 198, 170, 0.1);
+  color: #0f766e;
+}
+
+.theme-dark .pref-lang-btn.is-active {
+  color: #4fd1b5;
+  background: rgba(79, 209, 181, 0.1);
+}
+
+.pref-notif-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-dark .pref-notif-row {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.pref-notif-row:hover {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.theme-dark .pref-notif-row:hover {
+  background: #2d3748;
+}
+
+.notif-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.theme-dark .notif-label {
+  color: #e2e8f0;
+}
+
+.notif-desc {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.pref-notif-row input[type="checkbox"] {
+  accent-color: var(--app-primary);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.pref-footer {
+  padding: 20px 24px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+}
+
+.theme-dark .pref-footer {
+  background: #0b1220;
+  border-top-color: #1f2937;
+}
+
+.pref-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: #15803d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.theme-dark .pref-hint {
+  color: #4ade80;
+}
+
+.pref-reset-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ef4444;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.pref-reset-btn:hover:not(:disabled) {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.pref-reset-btn:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.5;
+}

@@ -1,0 +1,97 @@
+.attendance-report-widget {
+}
+
+.attendance-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.score-change {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-success-text);
+  background-color: var(--app-success-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.score-change.negative {
+  color: var(--app-danger-text);
+  background-color: var(--app-danger-bg);
+}
+
+.score-label {
+  font-size: 13px;
+  color: var(--app-muted);
+  margin-bottom: 24px;
+}
+
+.heatmap-container {
+  display: flex;
+  gap: 16px;
+}
+
+.heatmap-y-axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 24px; /* Space for x-labels */
+  font-size: 10px;
+  color: var(--app-muted);
+}
+
+.heatmap-grid {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.heatmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.heatmap-cell {
+  height: 18px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.heatmap-cell-empty {
+  background-color: var(--app-shell-bg); /* Use shell bg for empty cells */
+  border: 1px solid var(--app-border);
+}
+
+.heatmap-cell-light {
+  background-color: #d3f9ef;
+}
+
+.heatmap-cell-medium {
+  background-color: #63e6be;
+}
+
+.heatmap-cell-dark {
+  background-color: #20c997;
+}
+
+.heatmap-cell-darkest {
+  background-color: #0ca678;
+}
+
+.heatmap-x-label {
+  text-align: center;
+  font-size: 11px;
+  color: var(--app-muted);
+  margin-top: 8px;
+}

@@ -1,0 +1,29 @@
+{
+  "name": "hr-manager",
+  "version": "1.0.0",
+  "description": "A comprehensive HR Management system built with Node.js, Express, React, and MySQL.",
+  "main": "index.js",
+  "scripts": {
+    "client": "npm --prefix client run dev",
+    "server": "npm --prefix server run dev",
+    "client:build": "npm --prefix client run build",
+    "server:start": "npm --prefix server run start",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fatty-turtle/HR-Manager.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/fatty-turtle/HR-Manager/issues"
+  },
+  "homepage": "https://github.com/fatty-turtle/HR-Manager#readme",
+  "dependencies": {
+    "@mui/icons-material": "^9.0.0",
+    "express": "^5.2.1"
+  }
+}

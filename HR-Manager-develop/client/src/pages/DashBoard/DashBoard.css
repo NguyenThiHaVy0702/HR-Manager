@@ -1,0 +1,171 @@
+:root {
+  --rec-primary: var(--app-primary);
+  --rec-bg: var(--app-shell-bg);
+  --rec-surface: var(--app-surface);
+  --rec-text: var(--app-text);
+  --rec-subtle: var(--app-subtle);
+  --rec-border: var(--app-border);
+  --rec-mint-soft: var(--app-primary-soft);
+  --rec-shadow: var(--app-card-shadow);
+}
+
+.jobs-box {
+  background-color: var(--rec-bg); /* Match Current Vacancies background */
+  border: 1px solid var(--rec-border);
+  border-radius: 20px; /* Match Current Vacancies border-radius */
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.jobs-box:hover {
+  border-color: var(--rec-primary);
+  transform: translateY(-2px);
+}
+
+.dashboard-main-container {
+  padding: 0; /* Remove double padding since PageLayout already adds padding */
+  background-color: transparent;
+  min-height: calc(100vh - 120px);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Start from top */
+  font-family: 'Inter', sans-serif;
+  color: var(--app-text);
+  gap: 32px; /* Slightly smaller gap */
+}
+
+.dashboard-loading, .dashboard-error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 18px;
+  color: var(--app-muted);
+}
+
+.dashboard-error {
+  color: #fa5252;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1.2fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.dashboard-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.widget-card, .jobs-box {
+  background-color: var(--app-surface); 
+  border: 1px solid var(--app-border); 
+  border-radius: 20px; 
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
+  min-height: auto;
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.widget-card:hover, .jobs-box:hover {
+  border-color: var(--rec-primary);
+  transform: translateY(-2px);
+}
+
+.dashboard-main-container .widget-card, 
+.dashboard-main-container .jobs-box {
+  overflow: hidden;
+}
+
+.dashboard-main-container .schedules-widget,
+.dashboard-main-container .status-widget {
+  min-height: auto;
+}
+
+.dashboard-main-container .attendance-report-widget {
+  min-height: auto;
+}
+
+.widget-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.widget-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--app-text);
+  margin: 0;
+}
+
+.filter-btn {
+  background-color: var(--app-primary-soft);
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: var(--app-text);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.widget-footer-link {
+  margin-top: auto;
+  padding-top: 20px;
+  text-align: center;
+}
+
+.widget-footer-link button {
+  background: none;
+  border: none;
+  color: var(--rec-primary);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  font-family: inherit;
+}
+
+.widget-footer-link button:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 1400px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .middle-col {
+    grid-column: 1 / -1;
+    order: -1; /* Put the chart on top on medium screens */
+  }
+
+  .dashboard-main-container .widget-card,
+  .dashboard-main-container .jobs-box {
+    min-height: 340px;
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .middle-col {
+    order: 0;
+  }
+
+  .dashboard-main-container .widget-card,
+  .dashboard-main-container .jobs-box {
+    min-height: 300px;
+  }
+}

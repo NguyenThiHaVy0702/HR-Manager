@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HR Manager — Apply for a Job</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 40px auto; padding: 0 16px; color: #1f2937; }
+    h1 { font-size: 22px; margin-bottom: 8px; }
+    p.subtitle { color: #6b7280; margin: 0 0 24px; font-size: 14px; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 4px; color: #374151; }
+    input, select, textarea {
+      width: 100%; box-sizing: border-box;
+      padding: 8px 12px; font-size: 15px; font-family: inherit;
+      border: 1px solid #cbd5e1; border-radius: 6px; background: #fff;
+    }
+    input[type=file] { padding: 6px; }
+    textarea { resize: vertical; min-height: 100px; }
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; }
+
+    button {
+      margin-top: 18px; padding: 10px 20px; font-size: 16px; font-weight: 600;
+      border: 0; background: #2c7be5; color: #fff; border-radius: 6px; cursor: pointer; width: 100%;
+    }
+    button:disabled { background: #9bb6db; cursor: not-allowed; }
+
+    .card {
+      margin-top: 20px; border: 1px solid #e0e0e0; border-radius: 8px;
+      padding: 16px; background: #fafafa;
+    }
+    .card.hidden { display: none; }
+    .message { padding: 10px; background: #fff; border-radius: 6px; font-size: 14px; }
+    .error { color: #c0392b; background: #fdecea; }
+    .success { color: #1b5e20; background: #e8f5e9; }
+    .meta { color: #6b7280; font-size: 13px; margin-top: 6px; }
+    .meta a { color: #2c7be5; }
+  </style>
+</head>
+<body>
+  <h1>Apply for a Job</h1>
+  <p class="subtitle">Submit your CV — we'll get back to you by email.</p>
+
+  <form id="applyForm">
+    <label for="job">Job</label>
+    <select id="job" name="job_id" required>
+      <option value="" disabled selected>Loading…</option>
+    </select>
+
+    <label for="full_name">Full name</label>
+    <input id="full_name" name="full_name" type="text" required maxlength="100">
+
+    <div class="row">
+      <div>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+      </div>
+      <div>
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone_num" type="tel">
+      </div>
+    </div>
+
+    <label for="cover_letter">Cover letter (optional)</label>
+    <textarea id="cover_letter" name="cover_letter" maxlength="2000" placeholder="Tell us why you're a good fit…"></textarea>
+
+    <label for="cv">CV (PDF or DOCX, max 10 MB)</label>
+    <input id="cv" name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required>
+
+    <button type="submit" id="submitBtn">Submit Application</button>
+  </form>
+
+  <div id="result" class="card hidden">
+    <div id="resultBody"></div>
+  </div>
+
+  <script>
+    const API = "http://localhost:3000/public";
+    const form = document.getElementById("applyForm");
+    const btn = document.getElementById("submitBtn");
+    const jobSelect = document.getElementById("job");
+    const result = document.getElementById("result");
+    const resultBody = document.getElementById("resultBody");
+
+    function renderError(msg) {
+      result.classList.remove("hidden");
+      resultBody.innerHTML = `<div class="message error">${msg}</div>`;
+    }
+
+    function renderSuccess(json) {
+      result.classList.remove("hidden");
+      const cv = json.data?.cv_url
+        ? `<div class="meta">CV uploaded: <a href="${json.data.cv_url}" target="_blank" rel="noopener">view file</a></div>`
+        : "";
+      resultBody.innerHTML = `
+        <div class="message success">${json.message || "Application received"}</div>
+        <div class="meta">Reference ID: <strong>${json.data?.applicant_id ?? "—"}</strong></div>
+        ${cv}
+      `;
+      form.reset();
+    }
+
+    async function loadJobs() {
+      try {
+        const res = await fetch(`${API}/jobs`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(json.message || `Error ${res.status}`);
+        const jobs = json.data || [];
+        if (jobs.length === 0) {
+          jobSelect.innerHTML = `<option value="" disabled selected>No open positions right now</option>`;
+          btn.disabled = true;
+          return;
+        }
+        jobSelect.innerHTML =
+          `<option value="" disabled selected>Select a position…</option>` +
+          jobs
+            .map((j) => {
+              const meta = [j.department, j.location, j.employmentType].filter(Boolean).join(" · ");
+              return `<option value="${j.id}">${j.title}${meta ? " — " + meta : ""}</option>`;
+            })
+            .join("");
+      } catch (err) {
+        jobSelect.innerHTML = `<option value="" disabled selected>Failed to load jobs</option>`;
+        renderError(err.message || "Failed to load jobs");
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      result.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Submitting…";
+
+      try {
+        const fd = new FormData(form);
+        const res = await fetch(`${API}/applicants/submit`, {
+          method: "POST",
+          body: fd,
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          renderError(json.message || `Error ${res.status}`);
+        } else {
+          renderSuccess(json);
+        }
+      } catch (err) {
+        renderError(err.message || "Network error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit Application";
+      }
+    });
+
+    loadJobs();
+  </script>
+</body>
+</html>
